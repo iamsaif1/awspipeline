@@ -15,7 +15,7 @@
   tasks:
     - name: Launch EC2 instance
       amazon.aws.ec2_instance:
-        name: "CI/CD-Server"
+        name: "Run-2-CI/CD-Server"
         key_name: "{{ key_name }}"
         instance_type: "{{ instance_type }}"
         security_group: "{{ security_group }}"
