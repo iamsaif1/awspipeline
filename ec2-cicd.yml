@@ -1,0 +1,36 @@
+---
+- name: Provision an AWS EC2 Instance
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    aws_region: ap-south-1
+    instance_type: t3.micro
+    ami_id: ami-03db9d0d2480429f1  # Replace with a valid AMI ID for your region
+    key_name: global-key         # Replace with your existing EC2 Key Pair name
+    security_group: "launch-wizard-4"          # Replace with your Security Group name or ID
+    subnet_id: subnet-0d0d8f23685a093b9 # Replace with your VPC Subnet ID
+
+  tasks:
+    - name: Launch EC2 instance
+      amazon.aws.ec2_instance:
+        name: "CI/CD-Server"
+        key_name: "{{ key_name }}"
+        instance_type: "{{ instance_type }}"
+        security_group: "{{ security_group }}"
+        vpc_subnet_id: "{{ subnet_id }}"
+        network:
+          assign_public_ip: true
+        image_id: "{{ ami_id }}"
+        region: "{{ aws_region }}"
+        state: present
+        wait: true
+        tags:
+          Environment: Dev
+          ManagedBy: Ansible
+      register: ec2_info
+
+    - name: Display public IP of the new instance
+      ansible.builtin.debug:
+        msg: "Instance created with Public IP: {{ ec2_info.instances[0].public_ip_address }}"
