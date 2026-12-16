@@ -1,0 +1,22 @@
+---
+- name: Create an Ubuntu Pod on Remote Minikube
+  hosts: k8s
+  gather_facts: false
+
+  tasks:
+    - name: Deploy a running Ubuntu Pod on Server 2
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: pod-1
+            namespace: default
+            labels:
+              app: ubuntu
+          spec:
+            containers:
+              - name: con-1
+                image: ubuntu:latest
+                command: ["/bin/bash", "-c", "sleep infinity"]
